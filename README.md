@@ -94,6 +94,8 @@ dependencies:
     }
     ```
 
+    When the stores were checked for an optional update, `appUpdateInfo.latestVersion` holds the latest version published on the App Store (iOS) and `appUpdateInfo.latestVersionCode` holds the version code of the available Play Store update (Android). Both are `null` when the store does not report them, and for mandatory updates.
+
 5. If the user accepts the update, or the update is mandatory, launch the update flow.
 
     ```dart

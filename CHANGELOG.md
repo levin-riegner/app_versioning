@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+### Added
+
+- `AppUpdateInfo.latestVersion` (App Store) and `AppUpdateInfo.latestVersionCode` (Play Store) report the latest version found when checking for an optional update.
+- `OptionalUpdateDetailsService` lets custom optional update services report the store version. Services implementing only `OptionalUpdateService` keep working, with both fields left `null`.
+
 ## 1.5.0
 
 ### Changed
