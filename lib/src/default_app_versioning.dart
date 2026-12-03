@@ -43,13 +43,14 @@ class DefaultAppVersioning implements AppVersioning {
         );
       } else {
         // Check Optional Update on the stores
-        final optionalUpdateAvailable = await _optionalUpdateService
-            .isOptionalUpdateAvailable(currentVersion);
+        final optionalUpdate = await _getOptionalUpdate(currentVersion);
         return AppUpdateInfo(
           currentVersion: currentVersion,
           minimumVersion: minimumVersion,
-          isUpdateAvailable: optionalUpdateAvailable,
+          isUpdateAvailable: optionalUpdate.isUpdateAvailable,
           updateType: AppUpdateType.Optional,
+          latestVersion: optionalUpdate.latestVersion,
+          latestVersionCode: optionalUpdate.latestVersionCode,
         );
       }
     } on FailedToGetCurrentVersion catch (e) {
@@ -70,6 +71,18 @@ class DefaultAppVersioning implements AppVersioning {
   }
 
   // region Private
+  Future<OptionalUpdateResult> _getOptionalUpdate(
+      Version currentVersion) async {
+    final service = _optionalUpdateService;
+    if (service is OptionalUpdateDetailsService) {
+      return service.getOptionalUpdate(currentVersion);
+    }
+    // Custom services that only report availability
+    final isUpdateAvailable =
+        await service.isOptionalUpdateAvailable(currentVersion);
+    return OptionalUpdateResult(isUpdateAvailable: isUpdateAvailable);
+  }
+
   Future<Version> _getMinimumVersion() async {
     // Get Minimum Versioning
     try {

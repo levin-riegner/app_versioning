@@ -80,6 +80,7 @@ abstract class AppVersioning {
     String minimumVersion = "1.0.0",
     String currentVersion = "1.1.0",
     bool optionalUpdateAvailable = false,
+    String? latestVersion,
   }) {
     return DefaultAppVersioning(
       minimumVersioningService: MockMinimumVersioningService(
@@ -91,6 +92,7 @@ abstract class AppVersioning {
       ),
       optionalUpdateService: MockOptionalUpdateService(
         updateAvailable: optionalUpdateAvailable,
+        latestVersionString: latestVersion,
       ),
     );
   }
